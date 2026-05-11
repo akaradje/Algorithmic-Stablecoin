@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ascent-orchestrator"
+version = "0.1.0"
+description = "Cold-path orchestrator for ASCENT: LLM archetype generation, narrative injection, and post-sim critic"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# Kept dependency-free in the skeleton so `python -m ascent.orchestrator`
+# runs in any restricted environment. We'll add pydantic, tomllib backport,
+# polars, and the LLM client in a follow-up PR.
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

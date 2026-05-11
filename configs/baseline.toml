@@ -1,0 +1,63 @@
+# ASCENT baseline simulation parameters
+# All numbers are *initial guesses* to be calibrated via Monte Carlo sweep.
+
+[simulation]
+seed = 42
+population = 10_000
+steps = 7_200           # 1 day of Ethereum blocks (~12s each)
+block_time_seconds = 12
+
+[population.archetype_mix]
+# Fractions must sum to 1.0
+fomo_retail = 0.70
+informed_whale = 0.20
+protocol_farmer = 0.10
+
+[population.fomo_retail]
+beta_mean = 2.0         # price-velocity sensitivity
+beta_std = 0.5
+gamma_mean = 3.0        # herd sensitivity (high = FOMO)
+gamma_std = 0.8
+
+[population.informed_whale]
+beta_mean = 1.0
+beta_std = 0.3
+gamma_mean = 0.5        # low = does not follow the herd
+gamma_std = 0.2
+
+[population.protocol_farmer]
+beta_mean = 0.8
+beta_std = 0.2
+gamma_mean = 1.5
+gamma_std = 0.4
+
+[market]
+initial_price = 1.0
+initial_liquidity_base = 10_000_000.0    # USDC-equivalent
+initial_liquidity_ascent = 10_000_000.0  # ASCENT tokens
+
+[treasury]
+# Exogenous basket composition (must sum to 1.0)
+weights = { eth = 0.40, steth = 0.20, usdc = 0.30, wbtc = 0.10 }
+initial_value_usd = 15_000_000.0
+# Collateral ratio enforcement
+min_cr = 1.50
+
+[redemption]
+# Asymmetric delay: tau = tau_0 * exp(alpha * V_p + beta_r * S_herd)
+tau_0_seconds = 0.0     # no delay under normal conditions
+alpha = 50.0            # sensitivity to price velocity
+beta_r = 30.0           # sensitivity to herd momentum
+max_delay_seconds = 86_400  # cap at 24 hours
+redemption_fee_bps = 50     # 0.5%
+
+[revenue_split]
+treasury_fraction = 0.50
+buyback_burn_fraction = 0.50
+
+[shock]
+# Exogenous price shock scenario
+enabled = true
+at_step = 3_600
+magnitude = 0.05        # 5% sudden drop
+narrative_multiplier = 1.4  # LLM-driven amplification of gamma
