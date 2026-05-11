@@ -1,0 +1,23 @@
+[package]
+name = "ascent-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Hot-path Monte Carlo simulator for ASCENT reflexive token"
+license = "MIT"
+
+[lib]
+name = "ascent_engine"
+crate-type = ["rlib"]
+# Note: "cdylib" will be added when pyo3 binding is wired up.
+
+# Skeleton intentionally has zero external dependencies so it compiles in
+# offline / restricted-network environments. rand, rayon, serde, and pyo3
+# will be added in follow-up PRs once the public API shape has settled.
+[dependencies]
+
+[dev-dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
